@@ -110,6 +110,53 @@ cp $ICBASEDIR/$ATMIC/$CDATE/gfs/C384/INPUT/*  $COMROOT/$PSLOT/gfs.${YYYYMMDD}/${
 Now you can run your crontab or use rocoto run to step through the rest of the runs. 
 
 
+# Coupled 
+
+```
+APP=S2SW
+PSLOT=try01
+BASEDIR=/path/to/area/to/keep/things/
+CONFIGDIR=$BASEDIR/global-workflow/parm/config
+IDATE=2013040100
+EDATE=2013040100
+RES=384
+GFS_CYC=1
+COMROT=$BASEDIR/$PSLOT/COMROOT
+EXPDIR=$BASEDIR/$PSLOT/EXPDIR
+ICSDIR=$BASEDIR/$PSLOT/ICDIR/${PSLOT}
+```
+
+Run the setup experiment script, for coupling without aerosols:  
+```
+./setup_expt.py forecast-only --app $APP --pslot $PSLOT --configdir $CONFIGDIR --idate $IDATE --edate $EDATE --res $RES --gfs_cyc $GFS_CYC --comrot $COMROT --expdir $EXPDIR --icsdir $ICSDIR
+```
+for coupling with aerosols: 
+```
+./setup_expt.py forecast-only --app $APP --aerosols --pslot $PSLOT --configdir $CONFIGDIR --idate $IDATE --edate $EDATE --res $RES --gfs_cyc $GFS_CYC --comrot $COMROT --expdir $EXPDIR --icsdir $ICSDIR 
+```
+
+In $EXPDIR/$PSLOT/config.base change the following: 
+
+You must change: 
+```
+DOIAU=NO 
+```
+
+Some things you might want to change: 
+```
+ACCOUNT
+HPSS_PROJECT
+KEEPDATA
+RUNDIR -- especially if stmp is filling up on hera
+ATARDIR -- if you want longer hpss storage etc 
+```
+
+The number of ocean post jobs is controlled in $EXPDIR/$PSLOT/config.ocnpost by NPOSTGRP which should be changed for longer runs. 
+
+
+
+
+
 
 
 
