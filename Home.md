@@ -102,8 +102,8 @@ ATMIC=GEFS-NoahMP-aerosols-p8a
 Make directory and copy ICs: 
 
 ```
-mkdir -p $COMROOT/$PSLOT/gfs.${YYYYMMDD}/${ZZ}/atmos/INPUT
-cp $ICBASEDIR/$ATMIC/$CDATE/gfs/C384/INPUT/*  $COMROOT/$PSLOT/gfs.${YYYYMMDD}/${ZZ}/atmos/INPUT/
+mkdir -p $COMROT/$PSLOT/gfs.${YYYYMMDD}/${ZZ}/atmos/INPUT
+cp $ICBASEDIR/$ATMIC/$CDATE/gfs/C384/INPUT/*  $COMROT/$PSLOT/gfs.${YYYYMMDD}/${ZZ}/atmos/INPUT/
 ```
 
 
