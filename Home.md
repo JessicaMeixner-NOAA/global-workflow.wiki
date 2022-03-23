@@ -156,6 +156,41 @@ The number of ocean post jobs is controlled in $EXPDIR/$PSLOT/config.ocnpost by 
 
 
 
+# Cycled tests 
+
+Instructions from Walter: 
+
+* Go through the normal checkout/build/link. Make sure you do build_all without the -c flag, otherwise you won't build all the GDAS stuff (you can still use coupled with the link script).
+* Modify this as needed for your own paths for experiment setup (4½ cycle test):
+```
+./setup_expt.py cycled --app ATM --resdet 384 --resens 192 --comrot $NOSCRUB/global-workflow --expdir $SAVE/global-workflow/expdir --idate 2020083000 --edate 2020083112 --nens 80 --gfs_cyc 4 --start warm --pslot $PSLOT
+```
+* Go to comrot, delete the $PSLOT directory that was created and then use this command to copy the warm-start files:
+```
+cp -as $SOURCE_DIR $PSLOT
+```
+Where `SOURCE DIR` is (the trailing slash is important):
+```
+hera: /scratch2/NCEPDEV/ensemble/noscrub/Walter.Kolczynski/global-workflow/C384_warm_IC/
+orion: /work2/noaa/global/wkolczyn/noscrub/global-workflow/C384_warm_IC/
+dell: /gpfs/dell2/emc/modeling/noscrub/Walter.Kolczynski/global-workflow/C384_warm_IC/
+```
+
+This should copy the directory structure of the source, but all the files will be symlinks.
+
+[Optional to speed things up] In the experiment directory:
+a. In config.base, edit FHMAX_GFS to be 24.
+b. In config.resources, edit wtime_fcst_gfs to be "01:00:00"
+Run setup_workflow.py as normal
+
+[Optional] Edit the workflow XML
+a. Change the MAXTRIES to 1, so if there is a failure it doesn't try to do it twice
+b. Change TASKTHROTTLE to "80" so more EnKF jobs run at once
+Normally I'm just looking for successful completion, but with changes like these (particularly to Thompson MP), we should get someone from the GDAS team to evaluate.
+
+
+
+
 
 
 
