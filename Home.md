@@ -46,7 +46,6 @@ GFS_CYC=1
 COMROT=$BASEDIR/$PSLOT/COMROOT
 EXPDIR=$BASEDIR/$PSLOT/EXPDIR
 ICSDIR=$BASEDIR/$PSLOT/ICDIR/${PSLOT}
-
 ```
 
 
@@ -81,12 +80,7 @@ Now run the set up script:
 Your crontab is then: 
 $EXPDIR/$PSLOT/$PSLOT.crontab
 
-Run the cronjob and then cancel the job that starts.   Then set the first two IC jobs to complete: 
-
-```
-rocotocomplete -d $EXPDIR/$PSLOT/$PSLOT.db -w $EXPDIR/$PSLOT/$PSLOT.xml -c $YYYYMMDDHHMM -t gfsgetic
-rocotocomplete -d $EXPDIR/$PSLOT/$PSLOT.db -w $EXPDIR/$PSLOT/$PSLOT.xml -c $YYYYMMDDHHMM -t gfsinit
-```
+Before starting your cronjob, copy your ICS: 
 
 Now, set up your ICs from the coupled model.  
 
@@ -99,15 +93,20 @@ p8b:
 ATMIC=GEFS-NoahMP-aerosols-p8a 
 ```
 
-Make directory and copy ICs: 
+Also define: 
+```
+YYYYMMDD="$(echo $IDATE | cut -c1-8)"
+ZZ="$(echo $IDATE | cut -c9-10)"
+```
+
+Make directory and link ICs: 
 
 ```
 mkdir -p $COMROT/$PSLOT/gfs.${YYYYMMDD}/${ZZ}/atmos/INPUT
-cp $ICBASEDIR/$ATMIC/$CDATE/gfs/C384/INPUT/*  $COMROT/$PSLOT/gfs.${YYYYMMDD}/${ZZ}/atmos/INPUT/
+ln -sf $ICBASEDIR/$ATMIC/${IDATE}/gfs/C384/INPUT/*  $COMROT/$PSLOT/gfs.${YYYYMMDD}/${ZZ}/atmos/INPUT/
 ```
 
-
-Now you can run your crontab or use rocoto run to step through the rest of the runs. 
+Now you can start your crontab or use rocoto run to step through the rest of the runs. 
 
 
 # Coupled 
